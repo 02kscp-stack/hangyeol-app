@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>한결</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#1f2a44">
+<style>
+  body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+       font-family:-apple-system,"Noto Sans KR",sans-serif;background:#1f2a44;color:#fff;text-align:center;padding:24px;box-sizing:border-box}
+  img{width:160px;height:160px;border-radius:50%}
+  h1{font-size:28px;margin:16px 0 24px}
+  a.btn{display:block;width:100%;max-width:320px;padding:20px 0;border-radius:14px;background:#fff;color:#1f2a44;
+        font-size:22px;font-weight:700;text-decoration:none}
+  p{opacity:.8;font-size:15px;line-height:1.6;margin-top:24px}
+</style>
+</head>
+<body>
+<img src="icon-512.png" alt="">
+<h1>한결</h1>
+<a id="go" class="btn" href="#">음성방 열기</a>
+<p id="tip">처음 한 번: 크롬 오른쪽 위 ⋮ → <b>앱 설치</b><br>(없으면 <b>홈 화면에 추가 → 설치</b>)</p>
+<script>
+  const CHAT = 'https://claude.ai/chat/5a51156c-c04d-48cd-b61b-3f6883c1e46b';
+  const INTENT = 'intent://claude.ai/chat/5a51156c-c04d-48cd-b61b-3f6883c1e46b#Intent;scheme=https;package=com.anthropic.claude;S.browser_fallback_url=' + encodeURIComponent(CHAT) + ';end';
+  const target = /Android/i.test(navigator.userAgent) ? INTENT : CHAT;
+  const go = document.getElementById('go');
+  go.href = target;
+  const asApp = new URLSearchParams(location.search).has('app') ||
+                matchMedia('(display-mode: standalone)').matches;
+  if (asApp) {
+    document.getElementById('tip').textContent = '음성방으로 이동합니다. 안 넘어가면 위 버튼을 누르세요.';
+    setTimeout(() => { location.href = target; }, 300);
+  }
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
