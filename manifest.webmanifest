@@ -1,8 +1,8 @@
 {
-  "name": "한결",
-  "short_name": "한결",
-  "description": "한결 음성방 바로 열기",
-  "start_url": "./?app=1",
+  "name": "한결실장",
+  "short_name": "한결실장",
+  "description": "한결실장 음성방 바로 열기",
+  "start_url": "./?app=2",
   "scope": "./",
   "display": "standalone",
   "background_color": "#e2e8f0",
