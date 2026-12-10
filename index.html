@@ -20,18 +20,18 @@
 <body>
 <img src="icon-512.png" alt="">
 <h1>한결실장</h1>
-<a id="go" class="btn" href="#">음성방 열기</a>
+<a id="go" class="btn" href="#">한결방 열기</a>
 <p id="tip">처음 한 번: 크롬 오른쪽 위 ⋮ → <b>앱 설치</b><br>(없으면 <b>홈 화면에 추가 → 설치</b>)</p>
 <script>
-  const CHAT = 'https://claude.ai/chat/5a51156c-c04d-48cd-b61b-3f6883c1e46b';
-  const INTENT = 'intent://claude.ai/chat/5a51156c-c04d-48cd-b61b-3f6883c1e46b#Intent;scheme=https;package=com.anthropic.claude;S.browser_fallback_url=' + encodeURIComponent(CHAT) + ';end';
+  const CHAT = 'https://claude.ai/chat/a05835d6-c857-41a8-adee-1a025a43e1a1';
+  const INTENT = 'intent://claude.ai/chat/a05835d6-c857-41a8-adee-1a025a43e1a1#Intent;scheme=https;package=com.anthropic.claude;S.browser_fallback_url=' + encodeURIComponent(CHAT) + ';end';
   const target = /Android/i.test(navigator.userAgent) ? INTENT : CHAT;
   const go = document.getElementById('go');
   go.href = target;
   const asApp = new URLSearchParams(location.search).has('app') ||
                 matchMedia('(display-mode: standalone)').matches;
   if (asApp) {
-    document.getElementById('tip').textContent = '음성방으로 이동합니다. 안 넘어가면 위 버튼을 누르세요.';
+    document.getElementById('tip').textContent = '한결방으로 이동합니다. 안 넘어가면 위 버튼을 누르세요.';
     setTimeout(() => { location.href = target; }, 300);
   }
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
